@@ -94,12 +94,16 @@ A hosting migration and changes to other deployment workflows are outside this f
 ### Decision
 Bundle a prerecorded synthetic greeting with the static site and use native audio controls in the hero. Request autoplay on page load and let the browser enforce its own playback policy.
 
+Replace the initial Samantha recording with a Reed recording at a more conversational pace. Keep the original greeting and static playback path.
+
 ### Alternatives Considered
 - Generate speech in each visitor's browser.
 - Wait for a click before attempting any playback.
 
 ### Reasoning
 A bundled clip gives visitors the same delivery across devices and keeps the greeting independent of a runtime speech service. Native controls offer a direct play and pause fallback and work without a custom playback state machine.
+
+The initial recording sounded stiff to the portfolio owner. A different voice and phrasing cadence let us refine the delivery without adding an external service or asking visitors to download a voice.
 
 ### Trade-offs Accepted
 Audible autoplay may be blocked by browser settings. The clip takes a small amount of bandwidth, and a new recording is needed to change the wording.

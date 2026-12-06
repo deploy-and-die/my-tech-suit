@@ -133,7 +133,7 @@ export default function HomePage() {
           <figure className="hero-welcome">
             <figcaption id="welcome-caption">Welcome, stranger. Thanks for checking on me.</figcaption>
             <audio aria-labelledby="welcome-caption" autoPlay controls preload="metadata">
-              <source src="/welcome.wav" type="audio/wav" />
+              <source src="/welcome.wav?v=2" type="audio/wav" />
             </audio>
           </figure>
           <div className="profile-links" aria-label="Professional profiles">
