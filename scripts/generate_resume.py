@@ -41,14 +41,6 @@ def bullet(text, styles):
     return Paragraph(f"- {text}", styles["bullet"])
 
 
-def impact_item(number, title, text, styles):
-    return Paragraph(
-        f"<font color='#176EDB'><b>{number}</b></font>  <b>{title}</b><br/>"
-        f"<font color='#526174'>{text}</font>",
-        styles["impact"],
-    )
-
-
 def build_resume():
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
 
@@ -115,26 +107,6 @@ def build_resume():
             textColor=BLUE,
             spaceAfter=0,
         ),
-        "impact_section": ParagraphStyle(
-            "ImpactSection",
-            parent=base["Heading2"],
-            fontName="Helvetica-Bold",
-            fontSize=8.6,
-            leading=10,
-            textColor=BLUE,
-            spaceAfter=0,
-        ),
-        "impact": ParagraphStyle(
-            "Impact",
-            parent=base["Normal"],
-            fontName="Helvetica",
-            fontSize=8.65,
-            leading=10.9,
-            textColor=NAVY,
-            leftIndent=22,
-            firstLineIndent=-22,
-            spaceAfter=3.5,
-        ),
         "body": ParagraphStyle(
             "Body",
             parent=base["Normal"],
@@ -194,44 +166,25 @@ def build_resume():
     story += section("Professional Summary", styles, space_before=0)
     story.append(
         Paragraph(
-            "Software Engineer with 4+ years building and owning production backend systems for fintech and AI accounting. Led the MDS API architecture revamp and delivered workflows used by 1,000+ users; improved incident recovery 95%, reduced service failures 50%, and raised automated test coverage to 80%. Strong in Python, Django, FastAPI, Rust, PostgreSQL, distributed systems, AWS, and Azure.",
+            "Backend engineer with 4+ years in fintech and AI accounting. Own the AI Accountant workflow end to end, from system design and feature delivery through release and production support. Previously owned payment reconciliation services processing millions of transactions daily.",
             styles["body"],
         )
     )
 
-    story += [
-        Spacer(1, 5),
-        Paragraph("CAREER HIGHLIGHTS", styles["impact_section"]),
-        HRFlowable(width="100%", thickness=0.7, color=LIGHT, spaceBefore=2, spaceAfter=5.5),
-    ]
-    impact_bullets = [
-        (
-            "01",
-            "Product architecture ownership",
-            "Led the MDS API production revamp, redefining service boundaries, query ownership, and rollout controls for safer releases.",
-        ),
-        (
-            "02",
-            "Adoption at scale",
-            "Drove 3x adoption across 1,000+ users through real-time, bi-directional Tally synchronization with idempotency, retries, and reconciliation.",
-        ),
-        (
-            "03",
-            "Production resilience",
-            "Cut incident recovery time 95% and service failures 50%; raised unit and integration test coverage to 80%.",
-        ),
-    ]
-    story.extend(impact_item(*item, styles) for item in impact_bullets)
-
     story += section("Experience", styles)
-    story.append(role_header("Software Development Engineer II (SDE II)", "Karbon Business", "Oct 2024 - Present", styles))
+    story.append(role_header("Software Development Engineer II (SDE II)", "Karbon Business / AI Accountant", "Oct 2024 - Present", styles))
     karbon_bullets = [
-        "Improved availability, maintainability, and release safety by leading the MDS API system-design revamp, separating HTTP boundaries from service-owned workflows, and driving architecture and code reviews.",
+        "Own AI Accountant end to end across <b>four interconnected backend services</b> and the Windows connector app. Lead the MDS API rewrite, define service boundaries, and troubleshoot failures across the workflow.",
+        "Typically <b>ship one or two features every two weeks</b> while managing concurrent workstreams, including releases for critical synchronization workflows.",
+        "Use <b>Temporal</b> to orchestrate workflows and <b>Amazon SQS</b> for asynchronous processing. Improve backend performance with <b>Redis caching</b> and SQL query optimization.",
+        "Train and mentor a junior engineer on the end-to-end application flow and backend development while coordinating delivery across features.",
         "Reduced bank-statement processing effort 70%, achieved 98% parsing accuracy, and improved onboarding 40% by building FinBox ingestion for PDF, Excel, and image inputs.",
         "Drove 3x adoption across 1,000+ users by building real-time, bi-directional Tally APIs and a Windows connector with idempotency, retries, and reconciliation.",
-        "Cut onboarding incident recovery time 95% and service failures 50% by leading root-cause analysis, strengthening observability, and shipping preventive fixes; raised unit and integration test coverage to 80%.",
-        "Improved API throughput and database efficiency by moving filtering and pagination into querysets, standardizing cursor pagination, and profiling query and connection behavior under high concurrency.",
-        "Expanded enterprise readiness by shipping Multi-user Flow, Journal Voucher Flow, Billing Module, and SSO + OAuth 2.0 with authorization controls, feature flags, and API documentation.",
+        "Cut onboarding incident recovery time 95% and service failures 50% through root-cause analysis, better observability, and preventive fixes. Raised unit and integration test coverage to 80%.",
+        "Delivered Multi-user Flow, Journal Voucher Flow, Billing Module, and single sign-on (SSO) with OAuth 2.0 using authorization controls and feature-flagged rollouts.",
+        "Continue to support production prepaid-card workflows alongside AI Accountant ownership.",
+        "<b>Recognition</b> - Received bonuses in two consecutive months, October and November 2026.",
+        "<b>Upcoming contribution</b> - Support development of two-way and three-way reconciliation workflows that use policies and AI agents to automate transaction matching.",
     ]
     story.extend(bullet(item, styles) for item in karbon_bullets)
 
@@ -253,10 +206,19 @@ def build_resume():
     ]
     story.extend(bullet(item, styles) for item in intern_bullets)
 
+    story += section("Personal Projects", styles)
+    story.append(
+        Paragraph(
+            "<b>Thunderbolt | Tally Backup Decoder</b> - Building a tool to decode Tally backup files and extract accounting data. In development, approximately 60-65% complete.",
+            styles["body"],
+        )
+    )
+
     story += section("Technical Skills", styles)
     story.append(Paragraph("<b>Languages & APIs:</b> Python, Rust, Actix, Django, FastAPI, REST APIs  |  <b>Data:</b> PostgreSQL, SQL, Redis, BigQuery, ClickHouse, ETL", styles["skills"]))
     story.append(Paragraph("<b>Architecture & reliability:</b> Distributed systems, microservices, object-oriented design, design patterns, event-driven architecture, high availability, scalability, idempotency, retries, reconciliation", styles["skills"]))
-    story.append(Paragraph("<b>Delivery & engineering:</b> Kafka, Docker, Jenkins, CI/CD, AWS, Azure, Git, GitHub, unit and integration testing, technical design documents, code and architecture reviews, mentoring, root-cause analysis, SDLC, Agile", styles["skills"]))
+    story.append(Paragraph("<b>Workflow orchestration & messaging:</b> Temporal, Amazon SQS, Kafka", styles["skills"]))
+    story.append(Paragraph("<b>Delivery & engineering:</b> Docker, Jenkins, CI/CD, AWS, Azure, Git, GitHub, unit and integration testing, technical design documents, code and architecture reviews, mentoring, root-cause analysis", styles["skills"]))
     story.append(Paragraph("<b>AI developer tools:</b> Cursor, OpenAI Codex, Claude, prompt engineering, test generation, code review, technical documentation, rapid prototyping", styles["skills"]))
 
     story += section("Education", styles)
