@@ -92,7 +92,7 @@ A hosting migration and changes to other deployment workflows are outside this f
 ## Serve a short welcome greeting from the portfolio
 
 ### Decision
-Bundle a prerecorded synthetic greeting with the static site and use native audio controls in the hero. Request autoplay on page load and let the browser enforce its own playback policy.
+Bundle a prerecorded synthetic greeting with the static site and use native audio controls in the hero. Request playback on load. If it has not started, retry on the visitor's first eligible click, tap, or keypress, then leave replay to the controls.
 
 Replace the initial Samantha recording with a Reed recording at a more conversational pace. Keep the original greeting and static playback path.
 
@@ -106,7 +106,7 @@ A bundled clip gives visitors the same delivery across devices and keeps the gre
 The initial recording sounded stiff to the portfolio owner. A different voice and phrasing cadence let us refine the delivery without adding an external service or asking visitors to download a voice.
 
 ### Trade-offs Accepted
-Audible autoplay may be blocked by browser settings. The clip takes a small amount of bandwidth, and a new recording is needed to change the wording.
+Audible autoplay may be blocked by browser settings. The fallback can start the clip when a visitor is interacting with another part of the page. The clip takes a small amount of bandwidth, and a new recording is needed to change the wording.
 
 ### Deliberately Cut
-Custom playback controls, background music, and automatic retries on unrelated visitor interactions are outside the scope of this greeting.
+Custom playback controls, background music, and repeated retries after the first interaction are outside the scope of this greeting.
