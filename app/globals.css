@@ -63,6 +63,9 @@ h1 { max-width: 900px; margin-bottom: 2rem; font: 500 clamp(3.5rem, 6.8vw, 7.2re
 h1 em, h2 em, footer em { font-weight: 400; color: #57a3ff; }
 .hero-intro { max-width: 680px; color: var(--muted); font-size: clamp(1.02rem, 1.5vw, 1.25rem); line-height: 1.65; }
 .hero-actions { display: flex; gap: .8rem; margin-top: 2.2rem; flex-wrap: wrap; }
+.hero-welcome { display: grid; gap: .55rem; margin: 1.25rem 0 0; color: var(--muted); font-size: .875rem; }
+.hero-welcome audio { display: block; width: min(100%, 19rem); height: 44px; color-scheme: dark; }
+@media print { .hero-welcome { display: none; } }
 .button { padding: 1rem 1.3rem; border-radius: 99px; font-size: .84rem; font-weight: 800; display: inline-flex; gap: 1rem; align-items: center; transition: transform .2s, background .2s; }
 .button:hover { transform: translateY(-3px); }
 .button-primary { background: var(--lime); color: #03101f; box-shadow: 0 0 28px rgba(47,140,255,.25); }

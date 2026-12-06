@@ -86,3 +86,23 @@ The workflow owns the CLI version and must update it periodically. A local build
 
 ### Deliberately Cut
 A hosting migration and changes to other deployment workflows are outside this fix.
+
+---
+
+## Serve a short welcome greeting from the portfolio
+
+### Decision
+Bundle a prerecorded synthetic greeting with the static site and use native audio controls in the hero. Request autoplay on page load and let the browser enforce its own playback policy.
+
+### Alternatives Considered
+- Generate speech in each visitor's browser.
+- Wait for a click before attempting any playback.
+
+### Reasoning
+A bundled clip gives visitors the same delivery across devices and keeps the greeting independent of a runtime speech service. Native controls offer a direct play and pause fallback and work without a custom playback state machine.
+
+### Trade-offs Accepted
+Audible autoplay may be blocked by browser settings. The clip takes a small amount of bandwidth, and a new recording is needed to change the wording.
+
+### Deliberately Cut
+Custom playback controls, background music, and automatic retries on unrelated visitor interactions are outside the scope of this greeting.

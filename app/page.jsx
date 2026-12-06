@@ -130,6 +130,12 @@ export default function HomePage() {
             <a className="button button-primary" href="#projects">Explore the workflows</a>
             <a className="button button-secondary" href="/Syed_Zaid_Ali_Resume.pdf?v=20261207" target="_blank" rel="noreferrer">View résumé <span>↗</span></a>
           </div>
+          <figure className="hero-welcome">
+            <figcaption id="welcome-caption">Welcome, stranger. Thanks for checking on me.</figcaption>
+            <audio aria-labelledby="welcome-caption" autoPlay controls preload="metadata">
+              <source src="/welcome.wav" type="audio/wav" />
+            </audio>
+          </figure>
           <div className="profile-links" aria-label="Professional profiles">
             <span>Find me online</span>
             <a href="https://www.linkedin.com/in/zaid-ali-b409501a4/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
