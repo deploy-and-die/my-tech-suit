@@ -53,7 +53,7 @@ def build_resume():
         bottomMargin=7 * mm,
         title="Syed Zaid Ali - Backend Engineer Resume",
         author="Syed Zaid Ali",
-        subject="Software Engineer with 4+ years in backend systems, FinTech, and AI accounting",
+        subject="Software Engineer with 4.5 years in backend systems, FinTech, and AI accounting",
     )
 
     base = getSampleStyleSheet()
@@ -166,7 +166,7 @@ def build_resume():
     story += section("Professional Summary", styles, space_before=0)
     story.append(
         Paragraph(
-            "Backend engineer with 4+ years in fintech and AI accounting. Own the AI Accountant workflow end to end, from system design and feature delivery through release and production support. Previously owned payment reconciliation services processing millions of transactions daily.",
+            "Backend engineer with 4.5 years in fintech and AI accounting. Own the AI Accountant workflow end to end, from system design and feature delivery through release and production support. Previously owned payment reconciliation services processing millions of transactions daily.",
             styles["body"],
         )
     )

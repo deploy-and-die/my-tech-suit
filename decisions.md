@@ -45,3 +45,44 @@ The review PDF and the public download temporarily differ. Publishing requires a
 
 ### Deliberately Cut
 Exclude portfolio edits and deployment from this review step. The requested deliverable is the résumé for first review.
+
+---
+
+## Demonstrate backend workflows with replayable sample runs
+
+### Decision
+Add two client-side demos to the existing portfolio. Show the AI Accountant work as four functional stages alongside the Windows connector, and give Thunderbolt its own backup-decoding sample. Update the experience figure to 4.5 years and refresh the public résumé asset as part of the portfolio change.
+
+### Alternatives Considered
+- Keep the revamp illustration and describe the services only in the timeline.
+- Connect the demo to a real upload endpoint or a deployed decoder.
+- Automatically loop the animation while the page is open.
+
+### Reasoning
+An explicit run button gives readers control while showing extraction, processing, and output in a few seconds. Functional labels communicate service scope without guessing internal names. Sample counts are labeled separately from previously reported production outcomes, and the Thunderbolt card shows its current development status.
+
+### Trade-offs Accepted
+A scripted walkthrough illustrates the flow but cannot demonstrate live performance or decoder compatibility. With reduced motion enabled, the walkthrough can show its final output immediately.
+
+### Deliberately Cut
+Live file uploads, production integrations, and decoder hosting are outside the five-day scope. They would add data-handling and operational requirements without improving this portfolio walkthrough.
+
+---
+
+## Deploy the static export with Netlify CLI
+
+### Decision
+Use GitHub Actions v7 for checkout and Node setup, build with the lockfile and the existing static export configuration, then upload `out` with a version-pinned Netlify CLI.
+
+### Alternatives Considered
+- Guess a newer tag for the failing Netlify action wrapper.
+- Migrate deployment to Netlify's Git integration.
+
+### Reasoning
+The CLI has its own release stream. Calling it directly avoids the unavailable wrapper and makes build failures distinct from upload failures. The workflow can reuse the configured Netlify site and credentials.
+
+### Trade-offs Accepted
+The workflow owns the CLI version and must update it periodically. A local build can validate the artifact, while a real workflow run is needed to validate credentials and publication.
+
+### Deliberately Cut
+A hosting migration and changes to other deployment workflows are outside this fix.

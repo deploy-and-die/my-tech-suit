@@ -1,6 +1,7 @@
 import { ProfileModal } from "@/components/portfolio/ProfileModal";
 import { ExperienceTimeline } from "@/components/portfolio/ExperienceTimeline";
 import { SkillsShowcase } from "@/components/portfolio/SkillsShowcase";
+import { WorkflowShowcase } from "@/components/portfolio/WorkflowShowcase";
 
 const releases = [
   {
@@ -37,12 +38,14 @@ const experience = [
   {
     period: "Oct 2024 — Present",
     role: "SDE II",
-    company: "Karbon Business",
+    company: "Karbon Business / AI Accountant",
     domain: "AI Accounting · Fintech",
     summary:
-      "Owning critical product and platform work across AI-led accounting, financial integrations, and production reliability.",
+      "Own four interconnected backend services and the Windows connector across the end-to-end AI Accountant workflow.",
     bullets: [
       "Took engineering ownership of a complete product revamp—raising the bar for durability, availability, maintainability, and release quality.",
+      "Typically ship one or two features every two weeks across concurrent workstreams and mentor a junior engineer on the product flow.",
+      "Use Temporal for orchestration, Amazon SQS for asynchronous processing, Redis for caching, and SQL query optimization.",
       "Released multi-user workflows, Journal Voucher flows, the Billing module, and SSO + OAuth capabilities across the product.",
       "Automated PDF, Excel, and image bank-statement ingestion—cutting manual effort 70%, reaching 98% accuracy, and improving onboarding 40%.",
       "Built real-time, bi-directional Tally sync with idempotency, retries, and reconciliation; the connector drove 3× adoption across 1,000+ users.",
@@ -99,6 +102,7 @@ export default function HomePage() {
         </a>
         <div className="nav-links">
           <a href="#work">Work</a>
+          <a href="#projects">Projects</a>
           <a href="#experience">Experience</a>
           <a href="#skills">Skills</a>
           <a href="#writing">Writing</a>
@@ -119,12 +123,12 @@ export default function HomePage() {
             <em>Backend engineer</em> for financial systems that stay correct when the pressure arrives.
           </h1>
           <p className="hero-intro">
-            I’m Zaid Ali—a backend engineer with 4+ years of experience turning complex
+            I’m Zaid Ali—a backend engineer with 4.5 years of experience turning complex
             accounting and payment workflows into durable, production-ready products.
           </p>
           <div className="hero-actions">
-            <a className="button button-primary" href="#work">Explore my impact <span>↓</span></a>
-            <a className="button button-secondary" href="/Syed_Zaid_Ali_Resume.pdf?v=20260723-3" target="_blank" rel="noreferrer">View résumé <span>↗</span></a>
+            <a className="button button-primary" href="#projects">Explore the workflows</a>
+            <a className="button button-secondary" href="/Syed_Zaid_Ali_Resume.pdf?v=20261207" target="_blank" rel="noreferrer">View résumé <span>↗</span></a>
           </div>
           <div className="profile-links" aria-label="Professional profiles">
             <span>Find me online</span>
@@ -145,7 +149,7 @@ export default function HomePage() {
           </div>
           <p className="proof-label">Production proof, not buzzwords</p>
           <div className="proof-stat featured">
-            <strong>4<sup>+</sup></strong>
+            <strong>4.5</strong>
             <span>years building<br />production systems</span>
           </div>
           <div className="proof-row">
@@ -161,6 +165,8 @@ export default function HomePage() {
           <span>Distributed systems</span><i>◆</i><span>Fintech</span><i>◆</i><span>AI accounting</span><i>◆</i><span>Product ownership</span><i>◆</i><span>Production reliability</span>
         </div>
       </section>
+
+      <WorkflowShowcase />
 
       <section className="section work-section" id="work">
         <div className="section-heading">
@@ -253,7 +259,7 @@ export default function HomePage() {
       <section className="section experience-section" id="experience">
         <div className="section-heading compact">
           <p className="section-number">03 / Experience</p>
-          <h2>Four years of increasing<br /><em>scope and ownership.</em></h2>
+          <h2>4.5 years of increasing<br /><em>scope and ownership.</em></h2>
         </div>
         <ExperienceTimeline experience={experience} />
       </section>
@@ -281,7 +287,7 @@ export default function HomePage() {
         </div>
         <div className="footer-bottom">
           <p>© 2026 Zaid Ali</p>
-          <div><a href="/Syed_Zaid_Ali_Resume.pdf?v=20260723-3" target="_blank" rel="noreferrer">Résumé</a><a href="https://www.linkedin.com/in/zaid-ali-b409501a4/" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://github.com/compile-and-cry" target="_blank" rel="noreferrer">GitHub</a><a href="https://medium.com/@zaidali753" target="_blank" rel="noreferrer">Medium</a><a href="#top">Back to top ↑</a></div>
+          <div><a href="/Syed_Zaid_Ali_Resume.pdf?v=20261207" target="_blank" rel="noreferrer">Résumé</a><a href="https://www.linkedin.com/in/zaid-ali-b409501a4/" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://github.com/compile-and-cry" target="_blank" rel="noreferrer">GitHub</a><a href="https://medium.com/@zaidali753" target="_blank" rel="noreferrer">Medium</a><a href="#top">Back to top ↑</a></div>
         </div>
       </footer>
     </main>
