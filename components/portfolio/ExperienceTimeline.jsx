@@ -38,7 +38,10 @@ export function ExperienceTimeline({ experience }) {
           <div className="job-meta"><span>{job.period}</span><small>{job.domain}</small></div>
           <div className="job-main">
             <h3>{job.role}</h3><p className="company">{job.company}</p><p className="job-summary">{job.summary}</p>
-            <ul>{job.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
+            <details className="portfolio-disclosure role-details">
+              <summary>Highlights at {job.company}</summary>
+              <ul>{job.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
+            </details>
           </div>
         </article>
       ))}

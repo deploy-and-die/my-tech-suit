@@ -11,9 +11,8 @@ export function WelcomeAudio() {
 
     function attemptPlayback() {
       if (!hasPlayed.current && audio.paused) {
-        audio.play().catch(() => {
-          // The visitor can still play the greeting with the native controls.
-        });
+        // Audible autoplay can be denied until a trusted interaction.
+        audio.play().catch(() => {});
       }
     }
 
@@ -23,7 +22,7 @@ export function WelcomeAudio() {
     }
 
     function retryOnInteraction(event) {
-      if (!event.isTrusted || event.defaultPrevented || audio.contains(event.target)) return;
+      if (!event.isTrusted || event.defaultPrevented) return;
       if (navigator.userActivation?.isActive === false) return;
       stopListening();
       attemptPlayback();
@@ -46,11 +45,6 @@ export function WelcomeAudio() {
   }, []);
 
   return (
-    <figure className="hero-welcome">
-      <figcaption id="welcome-caption">Welcome, stranger. Thanks for checking on me.</figcaption>
-      <audio ref={audioRef} aria-labelledby="welcome-caption" controls preload="metadata">
-        <source src="/welcome.wav?v=2" type="audio/wav" />
-      </audio>
-    </figure>
+    <audio ref={audioRef} hidden preload="auto" src="/welcome.wav?v=3" />
   );
 }

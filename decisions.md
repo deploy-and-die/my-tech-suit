@@ -7,7 +7,7 @@
 ### Decision
 Present Zaid as a software developer who builds products, experiments with independent ideas, and shares work through GitHub and Medium. Place a dedicated project collection before the production walkthroughs, with status labels based on the available project documentation.
 
-The redesign gives the introduction and project collection an editorial layout with an off-white canvas, large typography, and visible borders. IRONWARDEN and Hulkbuster lead as full-width project features. The darker engineering sections retain their existing interactive demos. Keep UI/UX Pro Max and the Matt Pocock review workflow available for subsequent changes.
+The redesign uses an off-white editorial canvas, large typography, and visible borders. IRONWARDEN and Hulkbuster lead as full-width project features. After reviewing the transition into the engineering demos, extend the same palette to the walkthroughs, work, skills, and writing, using sage surfaces and a deep green footer.
 
 ### Alternatives Considered
 - Keep the backend-first introduction and add project names to the footer.
@@ -17,6 +17,18 @@ The redesign gives the introduction and project collection an editorial layout w
 A curated collection gives each project enough context to show the range of work. It also distinguishes prototypes, concepts, and work in progress from features running in production. The existing static site can serve it without a new dependency or API.
 
 Both flagship projects benefit from showing what they are for and how far they have progressed. The redesigned identity feature separates the Rust prototype from the multi-tenant and AI roadmap. IRONWARDEN presents its scope as an open-source platform in development.
+
+The original split between cream project cards and a navy demo made the transition look like a different site. Shared surface and accent colors preserve the demo's hierarchy and status cues while connecting it to the projects above.
+
+### Decision Update
+Keep the single-page layout and prioritize a short first pass. Show project summaries, selected results, and role summaries by default. Use native disclosures for flagship details, interactive walkthroughs, the engineering case study, and role bullets. Tighten spacing in the skills and writing sections while preserving their entry points.
+
+### Alternatives Considered for the Shorter Layout
+- Reduce spacing alone, which would still leave every demo and detail in the initial scroll.
+- Move details to separate routes, which would add navigation and depart from the one-page portfolio.
+
+### Trade-offs Accepted for the Shorter Layout
+One action is needed to see detailed content. Keep the strongest evidence visible and preserve deep links to the interactive walkthroughs.
 
 ### Trade-offs Accepted
 Project descriptions and statuses need manual updates as the projects evolve.
@@ -138,21 +150,20 @@ A hosting migration and changes to other deployment workflows are outside this f
 ## Serve a short welcome greeting from the portfolio
 
 ### Decision
-Bundle a prerecorded synthetic greeting with the static site and use native audio controls in the hero. Request playback on load. If it has not started, retry on the visitor's first eligible click, tap, or keypress, then leave replay to the controls.
+Bundle a short prerecorded greeting with the static site. Request playback on every page load or refresh. Keep the audio element hidden and retain one retry on a trusted interaction if autoplay is blocked.
 
-Replace the initial Samantha recording with a Reed recording at a more conversational pace. Keep the original greeting and static playback path.
+Restore the existing female Samantha recording. Sound produced a new take, but its files could not be transferred into the workspace.
 
 ### Alternatives Considered
 - Generate speech in each visitor's browser.
 - Wait for a click before attempting any playback.
+- Keep the visible player as a manual fallback.
 
 ### Reasoning
-A bundled clip gives visitors the same delivery across devices and keeps the greeting independent of a runtime speech service. Native controls offer a direct play and pause fallback and work without a custom playback state machine.
-
-The initial recording sounded stiff to the portfolio owner. A different voice and phrasing cadence let us refine the delivery without adding an external service or asking visitors to download a voice.
+A bundled clip gives visitors the same delivery across devices and keeps the greeting independent of a runtime speech service. The first version exposed native controls, but the portfolio owner wants the greeting to be heard without a player or caption in the hero.
 
 ### Trade-offs Accepted
-Audible autoplay may be blocked by browser settings. The fallback can start the clip when a visitor is interacting with another part of the page. The clip takes a small amount of bandwidth, and a new recording is needed to change the wording.
+Audible autoplay may be blocked by browser settings. The fallback can start the clip when a visitor is interacting with another part of the page. Removing the player also removes manual replay and pause from the portfolio.
 
 ### Deliberately Cut
 Custom playback controls, background music, and repeated retries after the first interaction are outside the scope of this greeting.

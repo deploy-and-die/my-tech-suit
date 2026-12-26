@@ -187,7 +187,7 @@ export default function HomePage() {
               <h3>{name}</h3>
               <p>{description}</p>
               <p className="project-details">{details}</p>
-              <a href={href}>{href.startsWith("#") ? "Try the Thunderbolt walkthrough" : `View ${name} repository`}</a>
+              <a href={href}>{href.startsWith("#") ? "Go to the Thunderbolt walkthrough" : `View ${name} repository`}</a>
             </article>
           ))}
         </div>
@@ -197,11 +197,22 @@ export default function HomePage() {
 
       <section className="section work-section" id="work">
         <div className="section-heading">
-          <p className="section-number">01 / Selected impact</p>
-          <h2>From feature delivery to<br /><em>engineering ownership.</em></h2>
-          <p>I work across the full lifecycle: shape the system, ship the workflow, observe it under load, and strengthen what production exposes.</p>
+          <h2>Results in production</h2>
+          <p>Selected outcomes from fintech and AI accounting.</p>
         </div>
 
+        <div className="scale-grid">
+          {scaleMetrics.map(([value, label, detail]) => (
+            <article key={label}>
+              <strong>{value}</strong>
+              <span>{label}</span>
+              <p>{detail}</p>
+            </article>
+          ))}
+        </div>
+
+        <details className="portfolio-disclosure work-details">
+          <summary>Product revamp, feature releases, and API case study</summary>
         <article className="revamp-card">
           <div className="revamp-copy">
             <p className="card-kicker">Engineering-led product revamp</p>
@@ -241,26 +252,11 @@ export default function HomePage() {
           ))}
         </div>
 
-        <div className="scale-heading">
-          <p className="section-number">Impact at scale</p>
-          <h3>Results in production</h3>
-        </div>
-        <div className="scale-grid">
-          {scaleMetrics.map(([value, label, detail]) => (
-            <article key={label}>
-              <strong>{value}</strong>
-              <span>{label}</span>
-              <p>{detail}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="case-study">
+      <div className="case-study">
         <div className="case-study-inner">
           <div className="case-title">
-            <p className="section-number light">02 / Deep dive</p>
-            <h2>Making a Django API<br /><em>production-ready.</em></h2>
+            <p className="section-number light">API case study</p>
+            <h3>Making a Django API production-ready</h3>
             <p>
               The MDS API revamp created a clear service boundary, standardized endpoint patterns,
               moved pagination closer to the database, and made performance a repeatable engineering practice.
@@ -281,12 +277,13 @@ export default function HomePage() {
             <div><span>03</span><p><strong>Safer rollout</strong>Feature flags, connection guardrails, Swagger, Postman, and repeatable load tests reduced release risk.</p></div>
           </div>
         </div>
+      </div>
+        </details>
       </section>
 
       <section className="section experience-section" id="experience">
         <div className="section-heading compact">
-          <p className="section-number">03 / Experience</p>
-          <h2>4.5 years of increasing<br /><em>scope and ownership.</em></h2>
+          <h2>Experience</h2>
         </div>
         <ExperienceTimeline experience={experience} />
       </section>
@@ -296,8 +293,7 @@ export default function HomePage() {
       <section className="section writing-section" id="writing">
         <div className="writing-card">
           <div>
-            <p className="section-number">Code and writing</p>
-            <h2>What I share with<br />the <em>tech community.</em></h2>
+            <h2>Code and writing</h2>
             <p>I share project code and ideas on GitHub, and write on Medium about system design, performance, and building software for production.</p>
           </div>
           <div className="community-links">

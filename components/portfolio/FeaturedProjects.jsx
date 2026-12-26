@@ -41,7 +41,8 @@ export function FeaturedProjects() {
         <p>{description}</p>
         <a href={href}>View {title} on GitHub</a>
       </div>
-      <div className="flagship-details">
+      <details className="flagship-details portfolio-disclosure">
+        <summary>{id === "ironwarden" ? "Platform vision" : "Capabilities and roadmap"}</summary>
         <p className="flagship-category">{status}</p>
         <dl>
           {categories.map(([label, detail]) => (
@@ -49,7 +50,7 @@ export function FeaturedProjects() {
           ))}
         </dl>
         <p className="flagship-note">{note}</p>
-      </div>
+      </details>
     </article>
   ));
 }

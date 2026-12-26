@@ -53,11 +53,11 @@ function WorkflowDemo({ workflow }) {
   }
 
   return (
-    <article className="workflow-card" aria-labelledby={`${workflow.id}-title`}>
+    <details className="workflow-card portfolio-disclosure" id={`${workflow.id}-title`}>
+      <summary>{workflow.title} walkthrough</summary>
       <header className="workflow-header">
         <div>
           <p className="workflow-context">{workflow.context}</p>
-          <h3 id={`${workflow.id}-title`}>{workflow.title}</h3>
           <p>{workflow.description}</p>
         </div>
         <button type="button" onClick={run} aria-disabled={running} disabled={running}>
@@ -86,16 +86,31 @@ function WorkflowDemo({ workflow }) {
           {workflow.evidence.map(([value, label]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
         </dl>
       )}
-    </article>
+    </details>
   );
 }
 
 export function WorkflowShowcase() {
+  useEffect(() => {
+    function revealLinkedWalkthrough() {
+      const workflow = workflows.find(({ id }) => window.location.hash === `#${id}-title`);
+      if (!workflow) return;
+      const panel = document.getElementById(`${workflow.id}-title`);
+      if (panel && !panel.open) {
+        panel.open = true;
+        panel.scrollIntoView();
+      }
+    }
+
+    revealLinkedWalkthrough();
+    window.addEventListener("hashchange", revealLinkedWalkthrough);
+    return () => window.removeEventListener("hashchange", revealLinkedWalkthrough);
+  }, []);
+
   return (
     <section className="section workflow-section" id="demos" aria-labelledby="workflow-title">
       <div className="workflow-heading">
-        <p className="workflow-context">Interactive project showcase</p>
-        <h2 id="workflow-title">From source files to <em>accounting data.</em></h2>
+        <h2 id="workflow-title">Interactive walkthroughs</h2>
       </div>
       {workflows.map((workflow) => <WorkflowDemo key={workflow.id} workflow={workflow} />)}
     </section>

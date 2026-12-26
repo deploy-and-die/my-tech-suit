@@ -1,11 +1,15 @@
 :root {
-  --ink: #edf5ff;
-  --forest: #08152a;
-  --lime: #2f8cff;
-  --cream: #101b2e;
-  --paper: #050912;
-  --muted: #8fa3bd;
-  color-scheme: dark;
+  --ink: #161915;
+  --forest: #e0e8db;
+  --lime: #294b34;
+  --cream: #ebece2;
+  --paper: #f4f1e9;
+  --muted: #4c524a;
+  --surface: #fbf9f4;
+  --line: #c7c9ba;
+  --deep-green: #1d3327;
+  --on-dark: #f4f1e9;
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
@@ -13,7 +17,7 @@ html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: Arial, Helvetica, sans-serif; }
 a { color: inherit; text-decoration: none; }
 button, a { -webkit-tap-highlight-color: transparent; }
-::selection { background: var(--lime); color: var(--ink); }
+::selection { background: var(--lime); color: white; }
 
 .site-nav { height: 78px; padding: 0 4vw; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; border-bottom: 1px solid rgba(148,174,210,.16); background: rgba(5,9,18,.88); backdrop-filter: blur(14px); position: sticky; top: 0; z-index: 20; }
 .wordmark { font: 900 1.3rem/1 Arial, sans-serif; letter-spacing: -.08em; width: max-content; }
@@ -62,9 +66,6 @@ h1 { max-width: 900px; margin-bottom: 2rem; font: 500 clamp(3.5rem, 6.8vw, 7.2re
 h1 em, h2 em, footer em { font-weight: 400; color: #57a3ff; }
 .hero-intro { max-width: 680px; color: var(--muted); font-size: clamp(1.02rem, 1.5vw, 1.25rem); line-height: 1.65; }
 .hero-actions { display: flex; gap: .8rem; margin-top: 2.2rem; flex-wrap: wrap; }
-.hero-welcome { display: grid; gap: .55rem; margin: 1.25rem 0 0; color: var(--muted); font-size: .875rem; }
-.hero-welcome audio { display: block; width: min(100%, 19rem); height: 44px; color-scheme: dark; }
-@media print { .hero-welcome { display: none; } }
 .button { padding: 1rem 1.3rem; border-radius: 99px; font-size: .84rem; font-weight: 800; display: inline-flex; gap: 1rem; align-items: center; transition: transform .2s, background .2s; }
 .button:hover { transform: translateY(-3px); }
 .button-primary { background: var(--lime); color: #03101f; box-shadow: 0 0 28px rgba(47,140,255,.25); }
@@ -264,11 +265,11 @@ h1 em, h2 em, footer em { font-weight: 400; color: #57a3ff; }
 .community-links a:hover { background: #142d4c; }
 
 .portfolio {
-  --editorial-paper: #f4f1e9;
-  --editorial-ink: #161915;
-  --editorial-muted: #4c524a;
-  --editorial-line: #aaa99c;
-  --editorial-accent: #294b34;
+  --editorial-paper: var(--paper);
+  --editorial-ink: var(--ink);
+  --editorial-muted: var(--muted);
+  --editorial-line: var(--line);
+  --editorial-accent: var(--lime);
 }
 .skip-link { position: fixed; z-index: 30; top: .7rem; left: .7rem; padding: .75rem 1rem; background: white; color: black; transform: translateY(-200%); }
 .skip-link:focus { transform: none; }
@@ -284,7 +285,7 @@ h1 em, h2 em, footer em { font-weight: 400; color: #57a3ff; }
 .portfolio .hero { min-height: auto; padding: clamp(3.25rem, 7vw, 7rem) 6vw; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(2rem, 7vw, 7rem); }
 .portfolio .hero h1 { font: 700 clamp(3.1rem, 6vw, 7rem)/.95 Georgia, serif; letter-spacing: -.065em; }
 .portfolio .hero h1 em { color: var(--editorial-accent); font-weight: 400; }
-.portfolio .hero-intro, .portfolio .hero-welcome, .portfolio .profile-links > span { color: var(--editorial-muted); }
+.portfolio .hero-intro, .portfolio .profile-links > span { color: var(--editorial-muted); }
 .portfolio .hero .button { border-radius: 4px; min-height: 44px; }
 .portfolio .hero .button-primary { background: var(--editorial-accent); color: white; box-shadow: none; }
 .portfolio .hero .button-secondary { border-color: var(--editorial-line); }
@@ -420,6 +421,133 @@ footer { background: #02050b; color: var(--ink); padding: clamp(4rem, 8vw, 8rem)
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; } .job, .job.is-focused { opacity: 1; filter: none; transform: none; } .skill-timer span { transform: scaleX(1); } }
+
+/* Shared surfaces and states for the editorial portfolio and profile dialog. */
+h1 em, h2 em, .workflow-context, .workflow-action,
+.section-number, .scale-grid strong, .company, .job-main li::before,
+.skill-tab span, .skill-slide-top, .skill-proof span,
+.modal-intro > p, .modal-strengths > p { color: var(--lime); }
+
+.workflow-card, .scale-grid article, .case-metrics, .skill-slide {
+  background: var(--surface);
+  border-color: var(--line);
+}
+.workflow-section { border-top: 1px solid var(--line); }
+.workflow-heading em { color: var(--lime); }
+.workflow-console, .workflow-results { background: var(--cream); border-color: var(--line); }
+.workflow-stages li { background: var(--surface); border-color: var(--line); }
+.workflow-stages li[data-state="active"], .workflow-results[data-complete="true"] {
+  background: var(--forest);
+  border-color: var(--lime);
+}
+.workflow-stages li[data-state="done"] .workflow-action, .workflow-results dd, .workflow-evidence dd {
+  color: var(--lime);
+}
+.workflow-console progress { accent-color: var(--lime); }
+.workflow-header button, .skill-tab.is-active, .skill-controls button:hover, .modal-actions .modal-primary {
+  background: var(--lime);
+  color: white;
+  border-color: var(--lime);
+  box-shadow: none;
+}
+.skill-tab.is-active span { color: white; }
+.workflow-header button:focus-visible, .skill-tab:focus-visible, .skill-controls button:focus-visible, .profile-modal :focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+.workflow-header p:last-child, .workflow-status, .workflow-stages p, .workflow-results p,
+.workflow-results dt, .workflow-evidence dt, .revamp-copy > p:not(.card-kicker),
+.case-title > p:last-child, .case-metrics span, .case-notes p, .job-index, .job-meta small, .job-main li,
+.skills-intro, .skill-tab, .skill-slide-top small, .skill-slide > p, .skill-proof p,
+.writing-card > div > p:last-child { color: var(--muted); }
+.skill-tab.is-active, .skill-controls button:hover { color: white; }
+.revamp-card, .writing-card { box-shadow: none; border: 1px solid var(--line); }
+.revamp-card, .capabilities-section { background: var(--cream); }
+.revamp-visual { background: var(--forest); color: var(--ink); }
+.orbit { border-color: var(--line); }
+.orbit span, .revamp-key { background: var(--surface); color: var(--lime); box-shadow: none; }
+.orbit-core { background: var(--lime); color: white; box-shadow: 0 0 0 22px #294b341a; }
+.case-study { background: var(--cream); }
+.ownership-list span, .release-header, .release-grid, .release-card, .scale-grid,
+.case-metrics div, .case-flow, .timeline, .job, .skill-tabs, .skill-tab, .skill-proof,
+.skill-tags span, .skill-controls button, .modal-close, .modal-stats, .modal-stats div,
+.modal-actions, .modal-actions a { border-color: var(--line); }
+.release-card:hover, .job.is-focused { background: var(--forest); box-shadow: none; }
+.job { opacity: 1; filter: none; }
+.job::before, .skill-timer span { background: var(--lime); box-shadow: none; }
+.skill-slide::after { display: none; }
+.skill-tab:hover:not(.is-active), .skill-tags span, .skill-timer { background: var(--forest); color: var(--ink); }
+.writing-card { background: var(--forest); color: var(--ink); }
+.community-links a { background: var(--surface); border-color: var(--line); color: var(--lime); }
+.community-links a:hover, .modal-actions .modal-primary:hover { background: var(--cream); color: var(--lime); }
+.community-links a:focus-visible { outline-color: var(--lime); }
+.profile-modal { color: var(--ink); border-color: var(--line); }
+.modal-backdrop { background: #162720b8; }
+.portrait-shell strong { color: var(--on-dark); }
+footer { background: var(--deep-green); color: var(--on-dark); }
+footer em, .footer-top p, .footer-bottom { color: #c9dbbf; }
+
+.portfolio .hero { padding-block: clamp(2.25rem, 5vw, 4.5rem); }
+.portfolio .hero h1 { font-size: clamp(2.85rem, 5.5vw, 6rem); text-wrap: balance; }
+.portfolio .portrait-shell { height: clamp(210px, 23vw, 340px); }
+.portfolio .proof-stat { padding-block: .75rem; }
+.portfolio .proof-stat.featured strong { font-size: clamp(3rem, 5vw, 5rem); }
+.portfolio .section, .portfolio .capabilities-section { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+.portfolio .section-heading { grid-template-columns: 1fr; gap: .75rem; margin-bottom: 1.6rem; }
+.portfolio .section-heading > p:last-child { grid-column: auto; }
+.portfolio .section-heading h2, .portfolio .project-heading h2, .portfolio .workflow-heading h2,
+.portfolio .writing-card h2, .portfolio .capabilities-title h2 {
+  font-size: clamp(2.2rem, 4.25vw, 4.25rem);
+  max-width: none;
+  text-wrap: balance;
+}
+.portfolio .flagship-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.portfolio .flagship { grid-template-columns: 1fr; }
+.portfolio .flagship-story { padding: clamp(1.1rem, 2.5vw, 2rem); }
+.portfolio .flagship-story h3 { font-size: clamp(2rem, 3.5vw, 3.6rem); }
+.portfolio .flagship-details { border-left: 0; border-top: 1px solid var(--line); padding: 0 1.25rem; }
+.portfolio .flagship-details[open] { padding-bottom: 1.25rem; }
+.portfolio .other-projects-title { margin-top: 1.6rem; }
+.portfolio .workflow-section { gap: .75rem; }
+.portfolio .workflow-card { padding-block: 0; scroll-margin-top: 6rem; }
+.portfolio .workflow-card[open] { padding-bottom: 1.25rem; }
+.portfolio .workflow-header { margin-top: .85rem; }
+.portfolio .scale-grid article { min-height: auto; padding: clamp(.85rem, 2vw, 1.5rem); }
+.portfolio .scale-grid strong { font-size: clamp(2rem, 4vw, 3.5rem); }
+.portfolio .scale-grid p { margin-top: .75rem; }
+.portfolio .work-details { margin-top: 1.25rem; border-block: 1px solid var(--line); }
+.portfolio .work-details[open] > summary { margin-bottom: 1rem; }
+.portfolio .case-study { padding: clamp(1rem, 3vw, 2.25rem); }
+.portfolio .case-title h3 { font: 500 clamp(1.5rem, 3vw, 2.6rem)/1.1 Georgia, serif; margin: 0; }
+.portfolio .case-metrics { margin-block: 1.5rem; }
+.portfolio .job { margin-inline: 0; padding: 1.3rem .85rem; transform: none; }
+.portfolio .job-summary { margin-bottom: .45rem; }
+.portfolio .job-main ul { margin-top: .5rem; }
+.portfolio .skill-slide { min-height: 0; padding: clamp(1.25rem, 3vw, 2.5rem); }
+.portfolio .skill-tab { min-height: 64px; }
+.portfolio .skill-tab span { margin-bottom: .45rem; }
+.portfolio .skill-slide h3 { font-size: clamp(1.7rem, 3vw, 3rem); margin: 1.25rem 0 .75rem; }
+.portfolio .skill-tags, .portfolio .skill-proof, .portfolio .skill-controls { margin-top: 1rem; }
+.portfolio .skill-proof { padding-top: 1rem; }
+.portfolio .writing-card { padding: clamp(1.2rem, 3.5vw, 3rem); }
+.portfolio .writing-card h2 { margin: 0 0 .8rem; }
+.portfolio footer { padding-top: clamp(2rem, 4vw, 3.75rem); }
+.portfolio .footer-top h2 { font-size: clamp(2.5rem, 5vw, 5rem); margin-block: 1rem; }
+.portfolio .footer-bottom { margin-top: 2rem; }
+.portfolio-disclosure > summary {
+  box-sizing: border-box;
+  padding: .8rem 0;
+  min-height: 44px;
+  color: var(--lime);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.portfolio-disclosure > summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 700px) {
+  .portfolio .flagship-list { grid-template-columns: 1fr; }
+  .portfolio .scale-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 @media print {
   .site-nav, .profile-trigger, .modal-backdrop, .marquee, .hero-actions, .profile-links, .writing-section, footer, .revamp-visual { display: none !important; }

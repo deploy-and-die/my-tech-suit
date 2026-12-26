@@ -118,9 +118,8 @@ export function SkillsShowcase() {
       ref={showcaseRef}
     >
       <div className="capabilities-title">
-        <p className="section-number light">04 / Skills showcase</p>
-        <h2>Tools change.<br /><em>Judgment compounds.</em></h2>
-        <p className="skills-intro">Select a discipline to see the tools, decisions, and production evidence behind it.</p>
+        <h2>Skills</h2>
+        <p className="skills-intro">Tools and examples from my engineering work.</p>
       </div>
 
       <div className="skills-showcase">
