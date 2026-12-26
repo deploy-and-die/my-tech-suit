@@ -1,3 +1,4 @@
+from argparse import ArgumentParser
 from pathlib import Path
 
 from reportlab.lib import colors
@@ -41,11 +42,12 @@ def bullet(text, styles):
     return Paragraph(f"- {text}", styles["bullet"])
 
 
-def build_resume():
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+def build_resume(commenda=False):
+    output = OUTPUT.with_name("Syed_Zaid_Ali_Resume_Commenda.pdf") if commenda else OUTPUT
+    output.parent.mkdir(parents=True, exist_ok=True)
 
     doc = SimpleDocTemplate(
-        str(OUTPUT),
+        str(output),
         pagesize=A4,
         leftMargin=15 * mm,
         rightMargin=15 * mm,
@@ -148,7 +150,11 @@ def build_resume():
 
     story = [
         Paragraph("Syed Zaid Ali", styles["name"]),
-        Paragraph("SOFTWARE ENGINEER  |  BACKEND SYSTEMS  |  FINTECH &amp; AI", styles["headline"]),
+        Paragraph(
+            "SOFTWARE ENGINEER  |  BACKEND &amp; PLATFORM SYSTEMS" if commenda
+            else "SOFTWARE ENGINEER  |  BACKEND SYSTEMS  |  FINTECH &amp; AI",
+            styles["headline"],
+        ),
         Paragraph(
             "+91 9900713753  |  "
             '<a href="mailto:zaidali753@gmail.com" color="#176EDB">zaidali753@gmail.com</a>  |  '
@@ -166,6 +172,8 @@ def build_resume():
     story += section("Professional Summary", styles, space_before=0)
     story.append(
         Paragraph(
+            "Backend software engineer with 4.5 years in fintech and AI accounting. Own four interconnected services and a Windows connector, from architecture and release through production support. Built document ingestion, accounting integrations, and payment reconciliation services that process millions of transactions daily."
+            if commenda else
             "Backend engineer with 4.5 years in fintech and AI accounting. Own the AI Accountant workflow end to end, from system design and feature delivery through release and production support. Previously owned payment reconciliation services processing millions of transactions daily.",
             styles["body"],
         )
@@ -186,6 +194,18 @@ def build_resume():
         "<b>Recognition</b> - Received bonuses in two consecutive months, October and November 2026.",
         "<b>Upcoming contribution</b> - Support development of two-way and three-way reconciliation workflows that use policies and AI agents to automate transaction matching.",
     ]
+    if commenda:
+        karbon_bullets = [
+            "Own the AI Accountant product workflow across four backend services and a Windows connector. Led the MDS API rewrite, established service boundaries, and moved business logic and query orchestration out of the HTTP layer.",
+            "Orchestrate accounting workflows with Temporal and use Amazon SQS for asynchronous processing. Improve database access through SQL query optimization and Redis caching.",
+            "Built FinBox ingestion for PDF, Excel, and image bank statements, reducing manual processing effort by 70%, achieving 98% parsing accuracy, and improving onboarding by 40%.",
+            "Built bidirectional Tally synchronization with idempotency, retries, and reconciliation. The APIs and Windows connector drove 3x adoption across 1,000+ users.",
+            "Traced an overly broad transaction sync to a missing transaction-type filter in a shared table and scoped the query to the intended records.",
+            "Reduced onboarding incident recovery time by 95% and service failures by 50% through root-cause analysis, observability, and preventive fixes. Raised automated test coverage to 80%.",
+            "Shipped multi-user accounting, journal vouchers, billing, and SSO with OAuth 2.0. Used authorization controls and feature flags to roll out changes safely.",
+            "Typically ship one or two features every two weeks while mentoring a junior engineer and supporting prepaid-card workflows.",
+            "<b>Recognition</b> - Awarded bonuses in two consecutive months (October and November 2026).",
+        ]
     story.extend(bullet(item, styles) for item in karbon_bullets)
 
     story.append(Spacer(1, 1.5))
@@ -225,8 +245,10 @@ def build_resume():
     story.append(Paragraph("<b>BE, Information Technology</b>  |  Chandigarh University, India  |  2019 - 2023", styles["body"]))
 
     doc.build(story)
-    print(OUTPUT)
+    print(output)
 
 
 if __name__ == "__main__":
-    build_resume()
+    parser = ArgumentParser(description="Generate the résumé PDF.")
+    parser.add_argument("--commenda", action="store_true", help="Generate the Commenda application version.")
+    build_resume(commenda=parser.parse_args().commenda)

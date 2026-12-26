@@ -3,6 +3,12 @@ import { ExperienceTimeline } from "@/components/portfolio/ExperienceTimeline";
 import { SkillsShowcase } from "@/components/portfolio/SkillsShowcase";
 import { WorkflowShowcase } from "@/components/portfolio/WorkflowShowcase";
 import { WelcomeAudio } from "@/components/portfolio/WelcomeAudio";
+import { FeaturedProjects } from "@/components/portfolio/FeaturedProjects";
+
+const projects = [
+  { name: "FinLens", area: "Financial tooling", status: "Built project", description: "Turns financial documents into structured review cases with cross-document checks, traceable evidence, and AI answers grounded in the case.", details: "Document ingestion · Review workflows · AI", href: "https://github.com/compile-and-cry/finlens" },
+  { name: "Thunderbolt", area: "Accounting tools", status: "In development", description: "A Tally backup decoder that aims to turn backup files into structured accounting data for review.", details: "Data extraction · Accounting integrations", href: "#thunderbolt-title" },
+];
 
 const releases = [
   {
@@ -96,7 +102,8 @@ const scaleMetrics = [
 
 export default function HomePage() {
   return (
-    <main>
+    <main className="portfolio">
+      <a className="skip-link" href="#top">Skip to content</a>
       <nav className="site-nav" aria-label="Main navigation">
         <a className="wordmark" href="#top" aria-label="Zaid Ali, back to top">
           ZA<span>/</span>
@@ -117,18 +124,17 @@ export default function HomePage() {
       </nav>
 
       <section className="hero" id="top">
-        <div className="hero-grid" aria-hidden="true" />
         <div className="hero-copy reveal">
-          <p className="eyebrow"><span /> Backend Engineer · Fintech &amp; AI</p>
+          <p className="eyebrow">Software developer · Bengaluru, India</p>
           <h1>
-            <em>Backend engineer</em> for financial systems that stay correct when the pressure arrives.
+            I’m Zaid Ali.<br /><em>I build software and share the work.</em>
           </h1>
           <p className="hero-intro">
-            I’m Zaid Ali—a backend engineer with 4.5 years of experience turning complex
-            accounting and payment workflows into durable, production-ready products.
+            I build production systems for fintech and AI accounting. My independent projects
+            explore safer releases, self-hosted identity, and better ways to work with financial data.
           </p>
           <div className="hero-actions">
-            <a className="button button-primary" href="#projects">Explore the workflows</a>
+            <a className="button button-primary" href="#projects">Explore my projects</a>
             <a className="button button-secondary" href="/Syed_Zaid_Ali_Resume.pdf?v=20261207" target="_blank" rel="noreferrer">View résumé <span>↗</span></a>
           </div>
           <WelcomeAudio />
@@ -142,29 +148,48 @@ export default function HomePage() {
         <div className="hero-proof reveal delay-1">
           <div className="portrait-shell">
             <img
-              alt="Zaid Ali, Backend Engineer"
+              alt="Zaid Ali"
               decoding="async"
               fetchPriority="high"
               src="/images/zaid-backend-engineer.png?v=20260714-2"
             />
-            <div><span>Zaid Ali</span><strong>Backend Engineer</strong></div>
+            <div><span>Zaid Ali</span><strong>Software Developer</strong></div>
           </div>
-          <p className="proof-label">Production proof, not buzzwords</p>
+          <p className="proof-label">Production engineering</p>
           <div className="proof-stat featured">
             <strong>4.5</strong>
             <span>years building<br />production systems</span>
           </div>
           <div className="proof-row">
-            <div className="proof-stat"><strong>₹95L<sup>+</sup></strong><span>monthly GTV handled</span></div>
-            <div className="proof-stat"><strong>Led</strong><span>production revamp &amp; service rewrite</span></div>
+            <div className="proof-stat"><strong>4</strong><span>connected backend services owned</span></div>
+            <div className="proof-stat"><strong>1,000<sup>+</sup></strong><span>Tally connector users</span></div>
           </div>
-          <div className="availability"><span /> Open to senior engineering conversations</div>
         </div>
       </section>
 
       <section className="marquee" aria-label="Areas of expertise">
         <div>
           <span>Distributed systems</span><i>◆</i><span>Fintech</span><i>◆</i><span>AI accounting</span><i>◆</i><span>Product ownership</span><i>◆</i><span>Production reliability</span>
+        </div>
+      </section>
+
+      <section className="section project-section" id="projects" aria-labelledby="projects-title">
+        <div className="project-heading">
+          <p className="workflow-context">Independent work</p>
+          <h2 id="projects-title">What I’m building</h2>
+        </div>
+        <div className="flagship-list"><FeaturedProjects /></div>
+        <h3 className="other-projects-title">More projects</h3>
+        <div className="project-grid">
+          {projects.map(({ name, area, status, description, details, href }) => (
+            <article className="project-card" key={name}>
+              <header><span>{area}</span><span className="project-status">{status}</span></header>
+              <h3>{name}</h3>
+              <p>{description}</p>
+              <p className="project-details">{details}</p>
+              <a href={href}>{href.startsWith("#") ? "Try the Thunderbolt walkthrough" : `View ${name} repository`}</a>
+            </article>
+          ))}
         </div>
       </section>
 
@@ -180,7 +205,7 @@ export default function HomePage() {
         <article className="revamp-card">
           <div className="revamp-copy">
             <p className="card-kicker">Engineering-led product revamp</p>
-            <h3>Raised the product’s operating standard—not just its feature count.</h3>
+            <h3>Redesigned the backend for safer releases.</h3>
             <p>
               Took ownership of a complete product revamp at the engineering level, evolving the
               architecture and delivery practices behind a growing AI accounting platform. The work
@@ -218,7 +243,7 @@ export default function HomePage() {
 
         <div className="scale-heading">
           <p className="section-number">Impact at scale</p>
-          <h3>Measured in outcomes,<br />not activity.</h3>
+          <h3>Results in production</h3>
         </div>
         <div className="scale-grid">
           {scaleMetrics.map(([value, label, detail]) => (
@@ -271,20 +296,21 @@ export default function HomePage() {
       <section className="section writing-section" id="writing">
         <div className="writing-card">
           <div>
-            <p className="section-number">05 / Tech blogs</p>
-            <h2>I write down the lessons<br />that survive <em>production.</em></h2>
-            <p>Long-form notes on backend engineering, system design, performance work, and the decisions behind reliable products.</p>
+            <p className="section-number">Code and writing</p>
+            <h2>What I share with<br />the <em>tech community.</em></h2>
+            <p>I share project code and ideas on GitHub, and write on Medium about system design, performance, and building software for production.</p>
           </div>
-          <a href="https://medium.com/@zaidali753" target="_blank" rel="noreferrer" aria-label="Read Zaid Ali's tech blogs on Medium">
-            <span>Read on</span><strong>Medium</strong><i>↗</i>
-          </a>
+          <div className="community-links">
+            <a href="https://github.com/compile-and-cry" target="_blank" rel="noreferrer">Explore my GitHub</a>
+            <a href="https://medium.com/@zaidali753" target="_blank" rel="noreferrer">Read my Medium posts</a>
+          </div>
         </div>
       </section>
 
       <footer>
         <div className="footer-top">
-          <p>Have a hard system to build?</p>
-          <h2>Let’s make it<br /><em>hold up.</em></h2>
+          <p>Have an idea or a project to share?</p>
+          <h2>Let’s <em>build something.</em></h2>
           <a href="mailto:zaidali753@gmail.com">zaidali753@gmail.com <span>↗</span></a>
         </div>
         <div className="footer-bottom">

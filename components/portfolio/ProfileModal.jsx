@@ -53,9 +53,9 @@ export function ProfileModal() {
             <div className="modal-identity">
               <img alt="Zaid Ali" src="/images/zaid-backend-engineer.png?v=20260714-2" />
               <div className="modal-intro">
-                <p>Backend Engineer · Bengaluru, India</p>
+                <p>Software Developer · Bengaluru, India</p>
                 <h2 id="profile-modal-title">Zaid Ali</h2>
-                <span>Backend-focused engineer building durable fintech and AI accounting products.</span>
+                <span>I build production software for fintech and AI accounting, explore independent project ideas, and share code and writing with the developer community.</span>
               </div>
             </div>
 

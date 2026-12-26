@@ -92,7 +92,7 @@ function WorkflowDemo({ workflow }) {
 
 export function WorkflowShowcase() {
   return (
-    <section className="section workflow-section" id="projects" aria-labelledby="workflow-title">
+    <section className="section workflow-section" id="demos" aria-labelledby="workflow-title">
       <div className="workflow-heading">
         <p className="workflow-context">Interactive project showcase</p>
         <h2 id="workflow-title">From source files to <em>accounting data.</em></h2>

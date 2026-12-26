@@ -2,12 +2,12 @@ import "./globals.css";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Zaid Ali — Backend Engineer",
-  description: "Backend engineer with 4.5 years building durable fintech and AI accounting systems.",
+  title: "Zaid Ali | Software Developer, Projects and Writing",
+  description: "Software developer with 4.5 years of experience. Explore Zaid Ali’s production engineering, independent projects, and technical writing.",
   metadataBase: new URL("https://zaidali.dev"),
   openGraph: {
-    title: "Zaid Ali — Backend Engineer",
-    description: "Backend engineering, product ownership, and production reliability for fintech and AI accounting.",
+    title: "Zaid Ali | Software Developer, Projects and Writing",
+    description: "Production software, independent projects in identity and financial data, and lessons shared with the developer community.",
     type: "website",
   },
 };

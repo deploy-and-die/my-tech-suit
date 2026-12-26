@@ -2,6 +2,52 @@
 
 ---
 
+## Lead the portfolio with independent projects and production work
+
+### Decision
+Present Zaid as a software developer who builds products, experiments with independent ideas, and shares work through GitHub and Medium. Place a dedicated project collection before the production walkthroughs, with status labels based on the available project documentation.
+
+The redesign gives the introduction and project collection an editorial layout with an off-white canvas, large typography, and visible borders. IRONWARDEN and Hulkbuster lead as full-width project features. The darker engineering sections retain their existing interactive demos. Keep UI/UX Pro Max and the Matt Pocock review workflow available for subsequent changes.
+
+### Alternatives Considered
+- Keep the backend-first introduction and add project names to the footer.
+- Pull project listings and activity from GitHub at runtime.
+
+### Reasoning
+A curated collection gives each project enough context to show the range of work. It also distinguishes prototypes, concepts, and work in progress from features running in production. The existing static site can serve it without a new dependency or API.
+
+Both flagship projects benefit from showing what they are for and how far they have progressed. The redesigned identity feature separates the Rust prototype from the multi-tenant and AI roadmap. IRONWARDEN presents its scope as an open-source platform in development.
+
+### Trade-offs Accepted
+Project descriptions and statuses need manual updates as the projects evolve.
+
+### Deliberately Cut
+Live activity feeds, extra project pages, and claims of public releases without verified release evidence stay outside this iteration.
+
+---
+
+## Generate a separate résumé for Commenda
+
+### Decision
+Reuse the one-page résumé generator with a Commenda variant that emphasizes platform ownership, financial data correctness, workflow reliability, access control, and automation. Save it as a separate download.
+
+Give consecutive bonus awards a standalone recognition bullet so the distinction is easy to scan and the wording stays within the confirmed facts.
+
+### Alternatives Considered
+- Replace the general résumé with an application-specific version.
+- Rebuild the résumé in Word for this application.
+
+### Reasoning
+The separate PDF keeps the application focused while sharing the same layout, employment timeline, and contact details as the general résumé. The job description guides which experience to foreground.
+
+### Trade-offs Accepted
+The application version has its own summary and experience selections, so those should be reviewed if the underlying facts change.
+
+### Deliberately Cut
+Exclude unsupported claims about tax filings, tenant isolation, and production agent validation. Keep publishing and the public portfolio outside this task.
+
+---
+
 ## Prioritize current product ownership in the résumé
 
 ### Decision
